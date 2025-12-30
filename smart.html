@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Delivery Box</title>
+  <style>
+    body { text-align: center; font-family: Arial; margin-top: 100px; }
+    button { padding: 15px 40px; font-size: 22px; margin: 20px; border: none; border-radius: 10px; cursor: pointer; }
+    .lock { background-color: #dc3545; color: white; }
+    .unlock { background-color: #28a745; color: white; }
+  </style>
+</head>
+<body>
+  
+  <h1>Smart Delivery Box</h1>
+  <button class="lock" onclick="sendCommand('lock')">🔒 Lock</button>
+  <button class="unlock" onclick="sendCommand('unlock')">🔓 Unlock</button>
+
+  <script>
+    const esp32IP = "http://192.168.1.120"; // <-- Replace with your ESP32 IP
+
+    function sendCommand(cmd) {
+      fetch(`${esp32IP}/${cmd}`)
+        .then(response => response.text())
+        .then(data => alert("Box is now " + data))
+        .catch(err => alert("Error: ESP32 not reachable"));
+    }
+  </script>
+</body>
+</html>
