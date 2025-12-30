@@ -1,0 +1,125 @@
+ESP32 Smart Door Lock – Connection & Setup
+
+This project uses an ESP32 (Wi-Fi built-in) to control a servo motor that rotates 90° to act as a door lock / unlock mechanism.
+The ESP32 runs in Access Point (AP) mode, so no external Wi-Fi router is required.
+
+🧰 Components Required
+Component	Quantity
+ESP32 (Wi-Fi Built-in)	1
+Servo Motor (SG90 / MG90 / similar)	1
+Jumper Wires	As needed
+External 5V Power (recommended)	1
+Smartphone / Laptop	1
+🔌 Hardware Connections
+Servo Motor → ESP32
+Servo Wire Color	Function	ESP32 Pin
+Red	VCC (5V)	5V / VIN
+Brown / Black	GND	GND
+Yellow / Orange / White	Signal	GPIO 13
+
+⚠️ Important Notes
+
+Do NOT power the servo from ESP32 3.3V.
+
+Use external 5V supply if servo jitters or ESP32 resets.
+
+Connect GND of external power to ESP32 GND.
+
+🧠 Servo Logic (Door Lock)
+Action	Servo Angle
+Locked	0°
+Unlocked	90°
+
+This mimics a door latch opening and closing.
+
+📶 Wi-Fi Mode Used
+
+ESP32 Access Point (AP Mode)
+
+No router / hotspot required
+
+ESP32 creates its own Wi-Fi network
+
+Wi-Fi Credentials
+SSID: SmartLock_AP
+Password: 12345678
+
+ESP32 IP Address
+http://192.168.4.1
+
+🌐 How the System Works
+
+ESP32 creates a Wi-Fi network (SmartLock_AP)
+
+User connects via phone or laptop
+
+Browser opens ESP32 webpage
+
+Buttons send HTTP requests:
+
+/unlock → Servo rotates to 90°
+
+/lock → Servo rotates back to 0°
+
+🖥️ Software Setup
+Arduino IDE Configuration
+
+Install Arduino IDE 2.x
+
+Install ESP32 Board Package
+
+Boards Manager → ESP32 by Espressif Systems
+
+Install Library:
+
+ESP32Servo (by Kevin Harrington)
+
+Board Settings
+Setting	Value
+Board	ESP32 Dev Module
+Upload Speed	921600
+CPU Frequency	240 MHz
+Flash Mode	DIO
+Flash Size	Default
+Port	COM (ESP32)
+🚀 Running the Project
+
+Upload the code to ESP32
+
+Open Serial Monitor (115200 baud)
+
+Connect phone/laptop to SmartLock_AP
+
+Open browser → http://192.168.4.1
+
+Click:
+
+🔓 Unlock → Servo rotates 90°
+
+🔒 Lock → Servo returns to 0°
+
+📸 Output Preview
+
+Web-based control panel
+
+Instant servo response
+
+Works offline
+
+Secure local control
+
+🛠️ Troubleshooting
+Issue	Solution
+Servo not moving	Check GPIO pin & power
+ESP32 restarting	Use external 5V for servo
+Page not loading	Check IP: 192.168.4.1
+Random characters in Serial Monitor	Set baud rate to 115200
+📌 Applications
+
+Smart Door Lock
+
+Delivery Box Lock
+
+Cabinet / Locker Automation
+
+IoT Security Projects
