@@ -16,7 +16,7 @@
   <button class="unlock" onclick="sendCommand('unlock')">🔓 Unlock</button>
 
   <script>
-    const esp32IP = "http://192.168.1.120"; // <-- Replace with your ESP32 IP
+    const esp32IP = "http://192.168.4.1"; // ESP32 address in Access Point mode (SmartLock_AP)
 
     function sendCommand(cmd) {
       fetch(`${esp32IP}/${cmd}`)
