@@ -48,6 +48,9 @@ The ESP32 drives an SG90-class servo that slides the box's latch. It runs as a W
 |---|---|
 | `GET /unlock` | Servo to 90°, latch opens |
 | `GET /lock` | Servo to 0°, latch closes |
+| `GET /status` | Current lock and face state as JSON |
+
+The firmware is in [`firmware/smart_delivery_box/smart_delivery_box.ino`](../firmware/smart_delivery_box/smart_delivery_box.ino).
 
 ## Arduino IDE setup
 

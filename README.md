@@ -71,7 +71,18 @@ Messages are plain text, one per line, at 115200 baud.
 | Laptop → ESP32 | `FACE` | A face is in front of the camera |
 | Laptop → ESP32 | `NOFACE` | No face in view |
 
-The laptop only sends a message when the state changes, so the serial line stays quiet.
+The laptop only sends a message when the state changes, so the serial line stays quiet. The ESP32's own log lines start with `# `, so `design.py` ignores them.
+
+## Web endpoints (ESP32)
+
+| Request | What it does | Response |
+|---|---|---|
+| `GET /` | The phone control page | HTML |
+| `GET /unlock` | Servo to 90°, latch opens, sends `UNLOCK` to the laptop | `{"locked":false,"face":"…","clients":1,"uptime":42}` |
+| `GET /lock` | Servo to 0°, latch closes, sends `LOCK` to the laptop | `{"locked":true,…}` |
+| `GET /status` | Current state; the page checks it every 2 seconds | same JSON |
+
+The page shows the lock state, whether someone is at the box (from the camera), and timestamped system logs.
 
 ## Face detection details (`design.py`)
 
@@ -97,9 +108,10 @@ Power the servo from 5 V, never from 3.3 V. Use an external supply if the ESP32 
 
 **1. ESP32**
 
-Flash the lock firmware with Arduino IDE (board: *ESP32 Dev Module*, library: *ESP32Servo*). Then join the `SmartLock_AP` Wi-Fi and open `http://192.168.4.1`.
-
-> The firmware sketch isn't in this repository yet. It serves the control page, handles `/lock` and `/unlock`, and talks to the laptop over serial as described above.
+1. Install **Arduino IDE 2.x**, add the board package **esp32 by Espressif Systems**, and install the **ESP32Servo** library (see [hardware/WIRING.md](hardware/WIRING.md)).
+2. Open **`firmware/smart_delivery_box/smart_delivery_box.ino`**, choose board **ESP32 Dev Module** and your COM port, and click **Upload**.
+3. On your phone, join the Wi-Fi network **`SmartLock_AP`** (password `12345678`) and open **`http://192.168.4.1`**.
+4. Press **Unlock** and **Lock**. The Serial Monitor (115200 baud) shows what the box is doing.
 
 **2. Face detection on a laptop** (optional)
 
@@ -120,6 +132,9 @@ Open `smart.html` in a browser while connected to `SmartLock_AP`. It sends the s
 
 ```
 smart-delivery-box/
+├── firmware/
+│   └── smart_delivery_box/
+│       └── smart_delivery_box.ino   # ESP32 code: Wi-Fi AP, web page, servo, serial link
 ├── design.py           # OpenCV face detection + serial link to the ESP32
 ├── smart.html          # Minimal Lock / Unlock web page
 ├── requirements.txt    # opencv-python, pyserial
